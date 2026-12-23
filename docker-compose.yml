@@ -4,6 +4,10 @@ services:
     image: viajes-baratos-app:latest
     container_name: viajes-baratos-app
     restart: unless-stopped
+    # DNS propio: si el archivo de DNS del mini PC se estropea, la app sigue saliendo a internet
+    dns:
+      - 1.1.1.1
+      - 9.9.9.9
     ports:
       # Puerto del host configurable: APP_PORT=3006 docker compose up -d --build
       - "${APP_PORT:-8020}:3000"
